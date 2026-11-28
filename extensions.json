@@ -110,25 +110,6 @@
       "docs": false
     },
     {
-      "slug": "QwQAI大模型",
-      "id": "QwQAI大模型",
-      "name": "QwQAI大模型",
-      "description": "与通义千问的QwQ大模型及部分其他AI大模型交互。非官方扩展。",
-      "nameTranslations": {},
-      "descriptionTranslations": {},
-      "image": "QwQAI大模型.jpg",
-      "by": [
-        {
-          "name": "zekkei",
-          "link": "https://vlink.cc/zekkei"
-        }
-      ],
-      "docs": false,
-      "samples": [
-        "QwQAI大模型"
-      ]
-    },
-    {
       "slug": "小金鱼的屏蔽词",
       "id": "小金鱼的屏蔽词",
       "name": "小金鱼的屏蔽词",
@@ -184,28 +165,6 @@
       ]
     },
     {
-      "slug": "seacloud",
-      "id": "seacloud",
-      "name": "SeaCloud",
-      "description": "Account management tools used for SCOS on 02Engine, simplifying",
-      "nameTranslations": {
-        "zh-cn": "海云",
-        "en": "SeaCloud"
-      },
-      "descriptionTranslations": {
-        "zh-cn": "在02Engine上为SCOS使用的账户管理工具，化繁为简",
-        "en": "Account management tools used for SCOS on 02Engine, simplifying"
-      },
-      "image": "seacloud.png",
-      "by": [
-        {
-          "name": "Deep-Sea",
-          "link": "https://www.deep-sea.filegear-sg.me"
-        }
-      ],
-      "docs": true
-    },
-    {
       "slug": "补间 Plus",
       "id": "kmsTween",
       "name": "补间 Plus",
@@ -238,20 +197,6 @@
       "samples": [
         "msj的工具箱"
       ]
-    },
-    {
-      "slug": "神经网络",
-      "id": "神经网络",
-      "name": "神经网络",
-      "description": "一个简单易上手的神经网络扩展",
-      "image": "神经网络.jpg",
-      "by": [
-        {
-          "name": "瓜子",
-          "link": "https://space.bilibili.com/3546667668212509?spm_id_from=333.337.0.0"
-        }
-      ],
-      "docs": true
     },
     {
       "slug": "MoistsTechnology",
@@ -308,20 +253,6 @@
       "docs": false
     },
     {
-      "slug": "B小猫",
-      "id": "B小猫",
-      "name": "B小猫",
-      "description": "通过哔哩哔哩公开接口获取海量信息，喵(=・ω・=)~",
-      "image": "B小猫.png",
-      "by": [
-        {
-          "name": "10000why",
-          "link": "https://space.bilibili.com/541080936"
-        }
-      ],
-      "docs": true
-    },
-    {
       "slug": "更好的浏览器扩展",
       "id": "更好的浏览器扩展",
       "name": "更好的浏览器扩展",
@@ -348,23 +279,6 @@
         }
       ],
       "docs": false
-    },
-    {
-      "slug": "快速注册登录",
-      "id": "快速注册登录",
-      "name": "快速注册登录",
-      "description": "一个显示注册登录界面的扩展，可以帮你省下一些制作登陆界面或注册界面的时间（当然前提是你对界面美观不在乎）",
-      "image": "快速注册登录.jpg",
-      "by": [
-        {
-          "name": "数字生命3179",
-          "link": "http://3179582.wikidot.com/start"
-        }
-      ],
-      "docs": true,
-      "samples": [
-        "快速注册登录"
-      ]
     },
     {
       "slug": "安卓adb工具",
@@ -411,20 +325,6 @@
         "bezierCurveExample"
       ],
       "version": "2.1.0"
-    },
-    {
-      "slug": "更好的询问框",
-      "id": "更好的询问框",
-      "name": "更好的询问框",
-      "description": "一个更加美观的询问框",
-      "image": "更好的询问框.png",
-      "by": [
-        {
-          "name": "瓜子",
-          "link": "https://space.bilibili.com/3546667668212509?spm_id_from=333.337.0.0"
-        }
-      ],
-      "docs": false
     },
     {
       "slug": "wrapper.global",
