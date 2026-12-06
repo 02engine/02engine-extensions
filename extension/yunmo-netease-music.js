@@ -43,7 +43,7 @@
   
 
   
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const DOC_URL = 'https://ink-netease-music.pages.dev/';
 
   const META = {
@@ -823,9 +823,30 @@
   }
 
   
+  const FETCH_TIMEOUT_MS = 20000;
+
+  function withTimeout(fn) {
+    return function (url, opts) {
+      const o = Object.assign({}, opts || {});
+      if (typeof AbortController === 'function') {
+        const ctl = new AbortController();
+        const tid = setTimeout(function () { ctl.abort(); }, FETCH_TIMEOUT_MS);
+        o.signal = ctl.signal;
+        return Promise.resolve(fn(url, o)).then(function (r) {
+          clearTimeout(tid);
+          return r;
+        }, function (e) {
+          clearTimeout(tid);
+          throw e;
+        });
+      }
+      return Promise.resolve(fn(url, o));
+    };
+  }
+
   function getFetch() {
-    if (typeof Scratch.fetch === 'function') return Scratch.fetch;
-    if (typeof fetch === 'function') return fetch;
+    if (typeof Scratch.fetch === 'function') return withTimeout(Scratch.fetch);
+    if (typeof fetch === 'function') return withTimeout(fetch);
     return null;
   }
 
