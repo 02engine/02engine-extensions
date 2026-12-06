@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ink 渲染模糊 · 使用文档</title>
+<style>
+  :root{--blue:#1e88e5;--blue2:#1565c0;--bg:#f7f9fb;--card:#fff;--text:#1b2733;--muted:#5d6b7a;--border:#e3e8ee}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg)}
+  header{background:linear-gradient(135deg,#1e88e5,#1565c0);color:#fff;padding:36px 24px}
+  header .inner{max-width:820px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:26px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  main{max-width:820px;margin:0 auto;padding:28px 24px 70px}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-bottom:20px}
+  h2{margin:0 0 14px;font-size:19px;display:flex;align-items:center;gap:9px}
+  h2::before{content:'';width:4px;height:19px;background:linear-gradient(#1e88e5,#1565c0);border-radius:2px}
+  h3{font-size:15.5px;margin:20px 0 8px}
+  code{background:#f4f6f8;padding:1.5px 6px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:13px;color:#b3244f}
+  pre{background:#1e2430;color:#d8dee9;padding:13px 15px;border-radius:8px;overflow-x:auto;font-family:Consolas,Monaco,monospace;font-size:13px;line-height:1.6}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#f2f4f7;font-weight:600}
+  .note,.warn{border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;border-left:3px solid}
+  .note{background:#eef4fb;border-color:#3b82f6}
+  .warn{background:#fef6e7;border-color:#f59e0b}
+  .note strong,.warn strong{display:block;margin-bottom:4px}
+  .blk{display:inline-block;background:#1e88e5;color:#fff;border-radius:4px;padding:2px 9px;font-size:12.5px;font-weight:500}
+  footer{max-width:820px;margin:0 auto;padding:0 24px 50px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>Ink 渲染模糊</h1>
+    <p>给角色或舞台加上高斯模糊效果，支持单个 / 全部 / 全局控制。</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>这是什么</h2>
+    <p>Ink 渲染模糊通过重绘造型（把原图前景做一次 <code>blur()</code> 再挂回去）实现模糊效果，不依赖 WebGL 后处理，所以：
+    </p>
+    <ul>
+      <li>模糊的是<b>角色本身</b>，不是整个画面</li>
+      <li>可以同时给多个角色设置不同模糊值</li>
+      <li>换造型后需要重新设置（模糊绑定在当时的造型上）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>积木</h2>
+    <h3>设置模糊</h3>
+    <p><span class="blk">设置 [目标] 的模糊为 [数值]</span></p>
+    <p>数值范围 0~50，0 表示还原。</p>
+    <table>
+      <tr><th>目标</th><th>说明</th></tr>
+      <tr><td>当前角色</td><td>只影响执行这个积木的角色</td></tr>
+      <tr><td>舞台</td><td>影响舞台（背景）</td></tr>
+      <tr><td>全局</td><td>一次设置所有角色 + 舞台</td></tr>
+      <tr><td>角色名</td><td>下拉里会列出当前项目所有角色，按名字选</td></tr>
+    </table>
+
+    <h3>取模糊值</h3>
+    <p><span class="blk">[目标] 的模糊值</span></p>
+    <p>返回该目标当前的模糊强度，没设置过返回 <code>0</code>。</p>
+
+    <h3>还原</h3>
+    <p><span class="blk">还原 [目标]</span> — 把造型换回原始状态。</p>
+
+    <h3>清理所有</h3>
+    <p><span class="blk">清理所有</span> — 一次性还原全部目标并释放内存。</p>
+  </section>
+
+  <section>
+    <h2>示例</h2>
+    <h3>点击后变模糊</h3>
+    <pre><code>当绿旗被点击
+将 [模糊] 设为 0
+
+当角色被点击
+重复执行 10 次
+  将 [模糊] 增加 3
+  设置 (当前角色) 的模糊为 (模糊)
+  等待 0.05 秒
+结束</code></pre>
+
+    <h3>背景虚化</h3>
+    <pre><code>当接收到 [打开菜单]
+设置 (舞台) 的模糊为 20
+设置 (当前角色) 的模糊为 0
+
+当接收到 [关闭菜单]
+清理所有</code></pre>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+
+    <h3>设了模糊没效果？</h3>
+    <ul>
+      <li>检查数值是否 &gt; 0（0 就是还原）</li>
+      <li>角色是否换成新造型了 —— <b>换造型会丢失模糊</b>，要重新设一次</li>
+      <li>角色是否被其他积木改了外显属性</li>
+    </ul>
+
+    <h3>连续切换模糊值卡顿？</h3>
+    <p>每次设置都会重新生成一张皮肤（canvas → PNG → SVG）。频繁在循环里改值会有开销，建议：</p>
+    <ul>
+      <li>用「等待」拉开间隔</li>
+      <li>别在每帧都设同一个值（可以先判断当前值是否已相同）</li>
+    </ul>
+
+    <h3>模糊值上限为什么是 50？</h3>
+    <p>再高就几乎看不见细节了，而且计算量增长更快，做了个平衡。</p>
+
+    <h3>停止后为什么模糊消失了？</h3>
+    <p>点停止会触发 <code>PROJECT_STOP_ALL</code>，扩展会自动调用「清理所有」，把造型还原。这是有意设计的——防止皮肤泄漏。</p>
+
+    <h3>会和其他渲染类扩展冲突吗？</h3>
+    <p>如果另一个扩展也在改 <code>drawable.skin</code>，可能会互相覆盖。建议不要同时对同一个角色使用多个改皮肤的扩展。</p>
+  </section>
+
+  <section>
+    <h2>已知限制</h2>
+    <table>
+      <tr><th>限制</th><th>说明</th></tr>
+      <tr><td>依赖渲染器内部字段</td><td>用到了 <code>renderer._allSkins</code> / <code>_allDrawables</code> 等私有接口，换平台可能失效</td></tr>
+      <tr><td>换造型丢失模糊</td><td>模糊绑定在生成时的皮肤上</td></tr>
+      <tr><td>SVG 造型效果有限</td><td>位图模糊效果最好</td></tr>
+      <tr><td>不支持克隆体单独控制</td><td>克隆体和原角色共享皮肤</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  Ink 渲染模糊 · 源自 Ink 编辑器的内置扩展
+</footer>
+</body>
+</html>
