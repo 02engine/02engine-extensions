@@ -924,6 +924,30 @@
         }
       ],
       "docs": false
+    },
+    {
+      "slug": "yunmo-netease-music",
+      "id": "InkNeteaseCloudMusic",
+      "name": "Yunmo's NetEase Music",
+      "description": "NetEase Cloud Music covers, lyrics, audio and MVs as Scratch blocks. 4 switchable API sources; cover URL algorithm runs fully offline.",
+      "image": "yunmo-netease-music.png",
+      "by": [
+        {
+          "name": "Redred"
+        }
+      ],
+      "docs": true,
+      "samples": [
+        "yunmo-netease-music"
+      ],
+      "nameTranslations": {
+        "zh-cn": "云墨的网易云音乐",
+        "en": "Yunmo's NetEase Music"
+      },
+      "descriptionTranslations": {
+        "zh-cn": "把网易云的专辑封面、歌词、音源、MV 包成积木。支持 4 个可切换的接口源，封面直链算法纯本地计算。",
+        "en": "NetEase Cloud Music covers, lyrics, audio and MVs as Scratch blocks. 4 switchable API sources; cover URL algorithm runs fully offline."
+      }
     }
   ]
 }
