@@ -948,6 +948,31 @@
         "zh-cn": "把网易云的专辑封面、歌词、音源、MV 包成积木。支持 4 个可切换的接口源，封面直链算法纯本地计算。",
         "en": "NetEase Cloud Music covers, lyrics, audio and MVs as Scratch blocks. 4 switchable API sources; cover URL algorithm runs fully offline."
       }
+    },
+    {
+      "slug": "ink-render-blur",
+      "id": "inkRenderBlur",
+      "name": "Ink渲染模糊",
+      "description": "Add gaussian blur to sprites or the stage, with per-target and global control.",
+      "image": "ink-render-blur.png",
+      "by": [
+        {
+          "name": "Redred-15",
+          "link": "https://scratch.mit.edu/users/Redred-15/"
+        }
+      ],
+      "docs": true,
+      "samples": [
+        "ink-render-blur"
+      ],
+      "nameTranslations": {
+        "zh-cn": "Ink渲染模糊",
+        "en": "inkRenderBlur"
+      },
+      "descriptionTranslations": {
+        "zh-cn": "给角色或舞台加上高斯模糊效果，支持单个/全部/全局控制。",
+        "en": "Add gaussian blur to sprites or the stage, with per-target and global control."
+      }
     }
   ]
 }
