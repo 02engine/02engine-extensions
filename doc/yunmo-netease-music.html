@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云墨的网易云音乐 · 使用文档</title>
+<style>
+  :root {
+    --red: #c8114b;
+    --red2: #e23a6c;
+    --bg: #f7f7f9;
+    --card: #fff;
+    --text: #1b2733;
+    --muted: #5d6b7a;
+    --border: #e3e8ee;
+    --code-bg: #f4f6f8;
+    --ok: #14663a;
+    --warn: #92400e;
+    --err: #a61b1b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  header {
+    background: linear-gradient(135deg, #c8114b 0%, #e23a6c 100%);
+    color: #fff;
+    padding: 40px 24px 36px;
+  }
+  header .inner { max-width: 900px; margin: 0 auto; }
+  header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .5px; }
+  header p { margin: 0; opacity: .92; font-size: 14px; }
+  header .meta { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+  header .tag {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12.5px;
+  }
+
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 32px;
+    padding: 32px 24px 80px;
+  }
+  nav {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    font-size: 13.5px;
+  }
+  nav .navtitle {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  nav a {
+    display: block;
+    padding: 6px 10px;
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+  }
+  nav a:hover { background: #eef1f4; color: var(--text); }
+  nav a.sub { padding-left: 22px; font-size: 12.5px; }
+
+  main { min-width: 0; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+  }
+  section > h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section > h2::before {
+    content: '';
+    width: 4px; height: 20px;
+    background: linear-gradient(#c8114b, #e23a6c);
+    border-radius: 2px;
+  }
+  h3 { font-size: 16px; margin: 24px 0 10px; }
+  h4 { font-size: 14.5px; margin: 18px 0 8px; color: #2c3a47; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+
+  code {
+    background: var(--code-bg);
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    font-family: Consolas, "SF Mono", Monaco, monospace;
+    font-size: 13px;
+    color: #b3244f;
+  }
+  pre {
+    background: #1e2430;
+    color: #d8dee9;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: Consolas, "SF Mono", Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f2f4f7; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+
+  .note, .warn, .tip {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 14px;
+    border-left: 3px solid;
+  }
+  .note { background: #eef4fb; border-color: #3b82f6; }
+  .warn { background: #fef6e7; border-color: #f59e0b; }
+  .tip  { background: #ecfdf3; border-color: #10b981; }
+  .note strong, .warn strong, .tip strong { display: block; margin-bottom: 4px; }
+
+  /* ================= 积木渲染（模仿 Scratch） ================= */
+  .blk {
+    display: inline-flex;
+    flex-wrap: wrap;          /* 太长时整块换行，不在字中间断 */
+    align-items: center;
+    gap: 2px 3px;
+    background: #c8114b;
+    color: #fff;
+    border-radius: 5px;
+    padding: 3px 9px 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,.15),
+      inset 0 1px 0 rgba(255,255,255,.2);
+    margin: 2px 0;
+  }
+  .blk .txt { white-space: nowrap; padding: 0 1px; }
+
+  /* 凹槽输入框 */
+  .blk .slot {
+    display: inline-block;
+    background: #fff;
+    color: #1b2733;
+    border-radius: 10px;
+    padding: 0 8px;
+    font-family: Consolas, "SF Mono", Monaco, monospace;
+    font-size: 11.5px;
+    line-height: 17px;
+    min-width: 26px;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+    vertical-align: middle;
+  }
+
+  /* 下拉菜单 */
+  .blk .slot.menu {
+    position: relative;
+    padding-right: 17px;
+    min-width: 34px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .blk .slot.menu::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    margin-top: -2px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #c8114b;
+  }
+
+  /* 表格里让积木自然占据一行 */
+  td .blk { max-width: 100%; }
+
+  .faq details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 10px 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: 12px 16px 12px 38px;
+    font-weight: 600;
+    background: #f9fafb;
+    list-style: none;
+    position: relative;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before {
+    content: '+';
+    position: absolute;
+    left: 16px;
+    color: #c8114b;
+    font-weight: 700;
+  }
+  .faq details[open] summary::before { content: '\2212'; }
+  .faq details[open] summary { border-bottom: 1px solid var(--border); }
+  .faq .answer { padding: 14px 18px; font-size: 14px; }
+  .faq .answer p:first-child { margin-top: 0; }
+  .faq .answer p:last-child { margin-bottom: 0; }
+
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--err); font-weight: 600; }
+  .dim { color: var(--muted); }
+
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; padding-top: 20px; }
+    nav { position: static; display: none; }
+    section { padding: 20px 18px; }
+    header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>云墨的网易云音乐</h1>
+    <p>把网易云的封面、歌词、音源、MV 包成积木，让 Scratch 直接拿来用。</p>
+    <div class="meta">
+      <span class="tag">版本 v1.0.0</span>
+      <span class="tag">TurboWarp / Ink</span>
+      <span class="tag">35 块积木</span>
+      <span class="tag">4 个接口源</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav>
+    <div class="navtitle">目录</div>
+    <a href="#install">安装</a>
+    <a href="#quick">快速上手</a>
+    <a href="#blocks">积木参考</a>
+    <a href="#blocks-img" class="sub">图片</a>
+    <a href="#blocks-song" class="sub">歌曲</a>
+    <a href="#blocks-mv" class="sub">MV</a>
+    <a href="#blocks-search" class="sub">搜索</a>
+    <a href="#blocks-cache" class="sub">缓存</a>
+    <a href="#blocks-src" class="sub">接口源</a>
+    <a href="#sources">接口源详解</a>
+    <a href="#faq">常见问题</a>
+    <a href="#limits">已知限制</a>
+  </nav>
+
+  <main>
+
+    <!-- ==================== 安装 ==================== -->
+    <section id="install">
+      <h2>安装</h2>
+
+      <h3>支持的编辑器</h3>
+      <table>
+        <thead><tr><th>编辑器</th><th>能否用</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TurboWarp</strong></td><td class="ok">可以</td><td>在线版 / 桌面版 / 打包版都行</td></tr>
+          <tr><td><strong>Ink</strong></td><td class="ok">可以</td><td>作者的开发环境，支持最完整</td></tr>
+          <tr><td>02E / CCW</td><td class="ok">可以</td><td>需要允许加载未沙盒扩展</td></tr>
+          <tr><td>Scratch 官方</td><td class="bad">不行</td><td>官方站不加载外部扩展</td></tr>
+        </tbody>
+      </table>
+
+      <h3>步骤</h3>
+      <ol>
+        <li>打开编辑器，点左下角 <strong>「添加扩展」</strong></li>
+        <li>选 <strong>「从 URL 加载扩展」</strong>，或者直接把 <code>netease-music.js</code> 拖进窗口</li>
+        <li>左侧积木栏出现 <strong>「云墨的网易云音乐」</strong> 分类</li>
+      </ol>
+
+      <div class="note">
+        <strong>扩展需要未沙盒（unsandbox）权限</strong>
+        因为要用 <code>fetch</code> 联网。TurboWarp 桌面版默认允许；网页版加载时会问一次，点允许即可。
+      </div>
+    </section>
+
+    <!-- ==================== 快速上手 ==================== -->
+    <section id="quick">
+      <h2>快速上手</h2>
+
+      <h3>例子 1：显示一首歌的封面</h3>
+      <p>需要一个歌曲 ID。比如 Living On 的 ID 是 <code>1834757038</code>。</p>
+      <pre><code>当绿旗被点击
+把歌曲 [1834757038] 的封面设成当前角色的造型 · 尺寸 [800]
+说 (最近的 [状态])</code></pre>
+      <p>运行后角色会变成专辑封面，状态里显示 <code>命中《Living On》· OR3O</code>。</p>
+
+      <h3>例子 2：只算图片直链（不联网）</h3>
+      <pre><code>当绿旗被点击
+说 (图片 ID [109951165106718371] 的直链 · 主机 [p1] · 尺寸 [800])</code></pre>
+      <p>输出：<code>https://p1.music.126.net/lQap11ZIWq_NHEpWEdAQlA==/109951165106718371.jpg?param=800y800</code></p>
+      <div class="tip">
+        <strong>这条不需要网络</strong>
+        图片 ID → 直链是纯本地计算，断网、接口全挂都能算出来。
+      </div>
+
+      <h3>例子 3：搜歌 → 播放</h3>
+      <pre><code>当绿旗被点击
+搜索歌曲 [Living on] · 数量 [10] · 偏移 [0]
+将 [歌曲ID] 设为 (搜索结果第 [1] 首的 [歌曲 ID])
+将 [音源] 设为 (歌曲 ID (歌曲ID) 的 [音源直链])
+将 [歌词] 设为 (歌曲 ID (歌曲ID) 的 [LRC 歌词])
+
+// 用「声音」积木播放 音源，用 歌词 + 播放时间 显示当前那一句</code></pre>
+
+      <h3>例子 4：下载 MP3 并写入歌词</h3>
+      <p>配合 <code>retag-mp3</code> 扩展使用：</p>
+      <pre><code>将 [id] 设为 (回答)
+将 [音源] 设为 (歌曲 ID (id) 的 [音源直链])
+如果 &lt;(音源) = []&gt; 那么 说 [这首歌听不了] (2) 秒，停止这个脚本
+
+下载URL 把 (音源) 转成新 MP3 · 歌手 (歌曲 ID (id) 的 [歌手]) 年份 (2026) 歌词 (歌曲 ID (id) 的 [LRC 歌词])，名为 (歌曲 ID (id) 的 [歌名]).mp3</code></pre>
+    </section>
+
+    <!-- ==================== 积木参考 ==================== -->
+    <section id="blocks">
+      <h2>积木参考</h2>
+      <p>带 <code>[▼]</code> 的表示下拉菜单，点开选就行。</p>
+
+      <h3 id="blocks-img">图片（纯本地）</h3>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="blk"><span class="txt">图片 ID </span><span class="slot">..</span><span class="txt"> 的加密 key</span></span></td>
+            <td>算出 URL 里那段 key（24 字符）。纯计算，不联网。</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">图片 ID </span><span class="slot">..</span><span class="txt"> 的直链 · 主机 </span><span class="slot menu">p1</span><span class="txt"> · 尺寸 </span><span class="slot">..</span></span></td>
+            <td>拼完整直链。主机 p1~p4 内容相同，随便选。尺寸填 800 就是 <code>?param=800y800</code>，填 0 不带参数。</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">从直链 </span><span class="slot">..</span><span class="txt"> 里取 </span><span class="slot menu">图片 ID</span></span></td>
+            <td>反向拆链：从一条现成直链里取出图片 ID / 加密 key / 主机 / 尺寸。</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">直链 </span><span class="slot">..</span><span class="txt"> 的 key 和图片 ID 对得上吗</span></span></td>
+            <td>校验。key 被改过会告诉你正确答案。</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">把图片 ID </span><span class="slot">..</span><span class="txt"> 设成当前角色的造型 · 尺寸 </span><span class="slot">..</span></span></td>
+            <td>直接换造型。</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">认出 </span><span class="slot">..</span><span class="txt"> 里的第一张图，设成造型</span></span></td>
+            <td>整条直链或纯图片 ID 都行，自动识别。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="blocks-song">歌曲（联网）</h3>
+      <h4>主积木：<span class="blk"><span class="txt">歌曲 ID </span><span class="slot">..</span><span class="txt"> 的 </span><span class="slot menu">封面直链</span></span></h4>
+      <p>一块积木 + 15 项菜单，选中哪项就返回哪项。</p>
+      <table>
+        <thead><tr><th>菜单项</th><th>返回</th></tr></thead>
+        <tbody>
+          <tr><td>歌名 / 歌手 / 歌手 ID</td><td>文本</td></tr>
+          <tr><td>专辑名 / 专辑 ID</td><td>文本</td></tr>
+          <tr><td>封面图片 ID</td><td>数字字符串（准确，不是丢失精度的那个）</td></tr>
+          <tr><td>封面直链</td><td>800×800 封面地址</td></tr>
+          <tr><td>歌手头像直链</td><td>没有头像时返回空串</td></tr>
+          <tr><td>LRC 歌词</td><td>带 <code>[mm:ss.xxx]</code> 时间戳</td></tr>
+          <tr><td>纯歌词 / 翻译歌词 / 歌词状态</td><td>去掉时间戳 / 翻译 / 状态说明</td></tr>
+          <tr><td>音源直链</td><td>能播就返回地址（mp3 或 flac），否则空串</td></tr>
+          <tr><td>MV ID</td><td>歌曲的 MV 编号，<code>0</code> 表示没有</td></tr>
+          <tr><td>全部（JSON）</td><td>一次拿齐所有字段</td></tr>
+        </tbody>
+      </table>
+
+      <h4>其它</h4>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="blk"><span class="txt">把歌曲 </span><span class="slot">..</span><span class="txt"> 的封面设成当前角色的造型 · 尺寸 </span><span class="slot">..</span></span></td><td>一步换造型</td></tr>
+          <tr><td><span class="blk"><span class="txt">歌手 ID </span><span class="slot">..</span><span class="txt"> 的头像直链 · 尺寸 </span><span class="slot">..</span></span></td><td>只给歌手 ID 也能拿头像</td></tr>
+          <tr><td><span class="blk"><span class="txt">歌曲 ID </span><span class="slot">..</span><span class="txt"> 一键拿齐</span></span></td><td>返回 JSON：歌名/歌手/专辑/封面/音源/LRC/MV ID</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="blocks-mv">MV（联网）</h3>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="blk"><span class="txt">MV </span><span class="slot">..</span><span class="txt"> 的 </span><span class="slot menu">封面直链</span></span></td>
+            <td>菜单：ID / 720p 直链 / 1080p 直链 / 480p 直链 / 240p 直链 / 可用清晰度 JSON / 时长 / 封面 / 名称 / 歌手</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">歌曲 ID </span><span class="slot">..</span><span class="txt"> 的 MV </span><span class="slot menu">720p</span></span></td>
+            <td>从歌曲一步拿到 MV，菜单同上</td>
+          </tr>
+          <tr>
+            <td><span class="blk"><span class="txt">把 MV </span><span class="slot">..</span><span class="txt"> 的封面设成当前角色的造型</span></span></td>
+            <td>MV 封面（和专辑封面不是同一张）</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>直链有时效</strong>
+        MV 直链带签名（<code>wsSecret=</code>），拿到就尽快用，过一段时间会失效。
+      </div>
+
+      <h3 id="blocks-search">搜索（联网）</h3>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="blk"><span class="txt">搜索歌曲 </span><span class="slot">..</span><span class="txt"> · 数量 </span><span class="slot">..</span><span class="txt"> · 偏移 </span><span class="slot">..</span></span></td><td>返回 JSON 列表，每项含 ID / 歌名 / 歌手 / 专辑 / 封面 / 时长</td></tr>
+          <tr><td><span class="blk"><span class="txt">搜索结果第 </span><span class="slot">..</span><span class="txt"> 首的 </span><span class="slot menu">歌曲 ID</span></span></td><td>菜单：歌名 / 歌手 / 歌手 ID / 封面直链 / 歌曲 ID / 专辑名 / 封面图片 ID / 时长</td></tr>
+          <tr><td><span class="blk"><span class="txt">搜索歌曲 </span><span class="slot">..</span><span class="txt"> 的总数</span></span></td><td>一共多少首</td></tr>
+          <tr><td><span class="blk"><span class="txt">上次搜索缓存了多少首</span></span></td><td>本地缓存条数</td></tr>
+          <tr><td><span class="blk"><span class="txt">把搜索结果第 </span><span class="slot">..</span><span class="txt"> 首的封面设成当前角色的造型</span></span></td><td>一步换造型</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="blocks-cache">缓存</h3>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="blk"><span class="txt">清除 </span><span class="slot menu">全部</span><span class="txt"> 缓存</span></span></td><td>菜单：全部 / 图片 token / 歌曲详情 / 歌词 / 音源 / 歌手头像 / MV / 搜索结果</td></tr>
+          <tr><td><span class="blk"><span class="txt">缓存概况（各缓存条数）</span></span></td><td>例如「共 10 条：歌曲详情 1，歌词 1，音源 1…」</td></tr>
+          <tr><td><span class="blk"><span class="txt">缓存条数 · </span><span class="slot menu">全部</span></span></td><td>数字</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="blocks-src">接口源</h3>
+      <table>
+        <thead><tr><th>积木</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="blk"><span class="txt">设置接口源为 </span><span class="slot menu">ncm</span></span></td><td>ncm / 3000 / 落月 / 官方，切换后缓存会清空</td></tr>
+          <tr><td><span class="blk"><span class="txt">设置接口源为自定义地址 </span><span class="slot">..</span></span></td><td>自建的 api-enhanced 实例</td></tr>
+          <tr><td><span class="blk"><span class="txt">当前接口源</span></span></td><td>显示当前用的是哪个</td></tr>
+          <tr><td><span class="blk"><span class="txt">设置 </span><span class="slot menu">开/关</span><span class="txt"> 音源匹配</span></span></td><td>关闭后不走 <code>/song/url/match</code></td></tr>
+          <tr><td><span class="blk"><span class="txt">上次拿到的音源格式（mp3 / flac）</span></span></td><td>mp3 还是 flac</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 接口源详解 ==================== -->
+    <section id="sources">
+      <h2>接口源详解</h2>
+      <p>网易云官方接口不给外部脚本读（CORS 只放自家域名），所以需要第三方中间服务代劳。扩展内置 4 个源：</p>
+
+      <table>
+        <thead><tr><th>源</th><th>地址</th><th>搜索</th><th>歌词</th><th>音源</th><th>MV</th><th>评价</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>ncm</strong><br><span class="dim">默认</span></td>
+            <td><code>ncm-api.prod.gbclstudio.cn</code></td>
+            <td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+            <td>https，最稳</td>
+          </tr>
+          <tr>
+            <td>3000</td>
+            <td><code>139.9.223.233:3000</code></td>
+            <td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+            <td><span class="bad">http</span>，https 页面用不了</td>
+          </tr>
+          <tr>
+            <td>落月</td>
+            <td><code>api.vkeys.cn</code></td>
+            <td class="ok">✓ 最好</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td>
+            <td>只拿来搜歌</td>
+          </tr>
+          <tr>
+            <td>官方</td>
+            <td><code>music.163.com</code></td>
+            <td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
+            <td>需免 CORS 环境</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>推荐用法</h3>
+      <ol>
+        <li><strong>日常</strong>：用默认的 ncm，什么都不用改</li>
+        <li><strong>搜歌</strong>：切到落月搜，拿到歌曲 ID 后切回 ncm 取音源</li>
+        <li><strong>自建</strong>：自己有 api-enhanced 实例的话用「自定义地址」</li>
+      </ol>
+
+      <div class="warn">
+        <strong>为什么默认不是 3000</strong>
+        3000 是 <code>http://</code> 明文地址。在 <code>https://</code> 的网页编辑器里，浏览器会把它当「混合内容」直接拦截 —— 它的 CORS 头其实是有的，纯粹栽在协议上。只有本地打包版能用。
+      </div>
+
+      <div class="warn">
+        <strong>落月为什么不能取音源</strong>
+        它的 <code>/v2/music/netease?id=</code> 十次有八次返回 <code>url: null</code>，还经常超时。所以扩展里干脆不调它 —— 选中落月后取音源会直接提示「只做搜索」。
+      </div>
+    </section>
+
+    <!-- ==================== 常见问题 ==================== -->
+    <section id="faq" class="faq">
+      <h2>常见问题</h2>
+
+      <details>
+        <summary>积木返回空字符串怎么办？</summary>
+        <div class="answer">
+          <p>先看「最近的 [状态]」积木，它会说明原因。常见几种：</p>
+          <table>
+            <thead><tr><th>状态提示</th><th>原因</th></tr></thead>
+            <tbody>
+              <tr><td>连不上接口源</td><td>网络问题，或该源挂了。换一个源试试</td></tr>
+              <tr><td>这首歌匹配不到音源</td><td>这首歌在匹配源头也找不到（冷门 / 版权限制）</td></tr>
+              <tr><td>这首歌没有 MV</td><td>歌曲的 <code>mvid</code> 是 0</td></tr>
+              <tr><td>当前源不支持 MV / 歌手详情</td><td>落月源没有这些接口，切到 ncm</td></tr>
+              <tr><td>落月源只做搜索，不提供音源</td><td>切到 ncm 或官方</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>封面图打不开 / 404？</summary>
+        <div class="answer">
+          <p>99% 是图片 ID 丢了末位精度。</p>
+          <p>网易云的图片 ID 是 18 位大数（如 <code>109951171789259897</code>），而 JS 的 <code>Number</code> 只能安全表示到 16 位。很多第三方 API 把它当数字处理，末位就变成了 <code>...900</code>，拼出来的图自然 404。</p>
+          <p><strong>扩展的处理</strong>：只信任字符串字段（<code>picId_str</code> / <code>pic_str</code>），数字字段一概不用。所以用扩展拿到的封面不会出这个问题。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>音源是 mp3 不是 FLAC？</summary>
+        <div class="answer">
+          <p><code>/song/url/match</code> 是「匹配可用音源」，不保证一定给 FLAC。它会在网易自己的 CDN、酷我、B站等源头里找，匹配到什么就给什么。</p>
+          <p>实测同一首歌有时给 FLAC，有时给 320k mp3，都完整可播。可以用「上次拿到的音源格式」积木查看。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>直链打不开了？</summary>
+        <div class="answer">
+          <p>音源和 MV 直链都带签名和时效（<code>vuutv=</code> / <code>wsSecret=</code>），一般几十分钟就会失效。</p>
+          <p><strong>不要存起来当永久地址用</strong>。要用的时候重新调用积木获取。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>积木显示成方块 / 消失不见？</summary>
+        <div class="answer">
+          <p>这是 Ink 的已知问题：带自己 <code>menus</code> 定义的积木会被整块吞掉，而且带菜单的积木一多，周围的不带菜单的也会跟着消失。</p>
+          <p>扩展已经把所有菜单挪到了 <code>getInfo()</code> 顶层，并写了测试防止回归。如果还是看不到，把控制台报错发出来。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>LABEL / BUTTON 显示不出来？</summary>
+        <div class="answer">
+          <p>面板顶部的版本标签和使用说明按钮用了 <code>LABEL</code> / <code>BUTTON</code>，这两种只有 <strong>TurboWarp / Ink</strong> 认。</p>
+          <p>Scratch 官方、部分编辑器会静默忽略它们 —— 不报错，只是不显示。不影响积木本身的使用。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>http 源在网页里用不了？</summary>
+        <div class="answer">
+          <p><code>3000</code> 这个源是 <code>http://</code> 地址。在 <code>https://</code> 的页面里，浏览器会把对它的请求当「混合内容」拦截，控制台会报 <code>Mixed Content</code>。</p>
+          <p>解决：用 https 的源（ncm / 落月 / 官方），或者用本地打包版。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>搜不到歌？</summary>
+        <div class="answer">
+          <p>几个可能：</p>
+          <ul>
+            <li>搜索词太冷门 —— 换个写法试试</li>
+            <li>当前源搜索质量差 —— 落月搜歌最强，切过去试</li>
+            <li>接口超时 —— 状态里会显示「接口源响应超时」</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>能拿 VIP 歌的音源吗？</summary>
+        <div class="answer">
+          <p>看运气。<code>/song/url/match</code> 会去外部源找，有时能找到（比如酷我、B站的副本）。</p>
+          <p>实测「晴天」原版播放 404，但匹配能拿到音频。不过这属于「捡漏」，不保证每首都有，也涉及版权问题 —— 请自行判断用途。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>歌词怎么和播放时间同步？</summary>
+        <div class="answer">
+          <p>扩展只提供 LRC 文本，同步要自己做。思路：</p>
+          <pre><code>把歌词按行切开，每行去掉 [mm:ss.xxx] 前缀但记下时间
+播放时读当前时间，找最后一行时间小于等于当前时间的，就是该显示的那句</code></pre>
+          <p>如果配合 <code>retag-mp3</code> 使用，歌词会写进 MP3 的 ID3 标签，播放器自带同步。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>为什么图片 ID 和歌曲 ID 差那么多位数？</summary>
+        <div class="answer">
+          <p>它们是两套完全独立的编号：</p>
+          <ul>
+            <li><strong>歌曲 ID</strong>：10 位左右，如 <code>1834757038</code></li>
+            <li><strong>专辑 ID</strong>：8~9 位，如 <code>125565489</code></li>
+            <li><strong>图片 ID</strong>：18 位，如 <code>109951171789259897</code></li>
+          </ul>
+          <p>图片 ID 是封面资源在 CDN 里的编号，<strong>和歌曲 ID 没有数学关系</strong>，必须通过接口查（<code>album.pic</code>）才能得到。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>清缓存会丢数据吗？</summary>
+        <div class="answer">
+          <p>不会。缓存里只有接口返回结果的副本，清掉之后下次调用会重新请求。</p>
+          <p>作用：换接口源、怀疑数据过期、或者想省内存的时候清一下。音源直链会过期，清了反而更好。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>能用在 Scratch 官方吗？</summary>
+        <div class="answer">
+          <p>不能。Scratch 官方站只加载内置扩展，不接受外部 JS。所有第三方扩展（包括这个）都只能在 TurboWarp / Ink / 02E 这类编辑器里用。</p>
+        </div>
+      </details>
+
+    </section>
+
+    <!-- ==================== 已知限制 ==================== -->
+    <section id="limits">
+      <h2>已知限制</h2>
+      <table>
+        <thead><tr><th>限制</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>第三方源不保证长期可用</td>
+            <td>所有中间服务都可能跑路 / 限流 / 改接口。随时可以切到别的源，或者自建一个。</td>
+          </tr>
+          <tr>
+            <td>落月源功能不全</td>
+            <td>只有搜索和歌词，没有音源、MV、歌手详情。</td>
+          </tr>
+          <tr>
+            <td>音源格式不固定</td>
+            <td>match 接口给 mp3 还是 flac 看运气，都完整可播。</td>
+          </tr>
+          <tr>
+            <td>直链有时效</td>
+            <td>音源 / MV 直链带签名，几十分钟失效。</td>
+          </tr>
+          <tr>
+            <td>LABEL / BUTTON 兼容性</td>
+            <td>只有 TurboWarp / Ink 显示，其他编辑器静默忽略。</td>
+          </tr>
+          <tr>
+            <td>需要未沙盒权限</td>
+            <td>要联网就必须允许未沙盒扩展。</td>
+          </tr>
+          <tr>
+            <td>版权</td>
+            <td>VIP 歌匹配到的外部音源属于「捡漏」，不保证合法可用，请自行判断用途。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  云墨的网易云音乐 v1.0.0 · 文档最后更新于 2026-12-05<br>
+  本扩展使用网易云第三方接口，仅供学习交流。
+</footer>
+
+</body>
+</html>
