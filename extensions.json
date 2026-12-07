@@ -950,6 +950,33 @@
         "en": "NetEase Cloud Music covers, lyrics, audio and MVs as Scratch blocks. 4 switchable API sources; cover URL algorithm runs fully offline."
       },
       "version": "1.01"
+    },
+    {
+      "slug": "ink-render-blur",
+      "id": "inkRenderBlur",
+      "name": "Ink Render Blur",
+      "description": "Blur in 02engine/scratch/turbowarp",
+      "image": "ink-render-blur.png",
+      "by": [
+        {
+          "name": "Redred",
+          "link": "https://scratch.mit.edu/users/Redred-15/"
+        }
+      ],
+      "docs": true,
+      "samples": [
+        "ink-render-blur"
+      ],
+      "version": "1.00",
+      "license": "MIT",
+      "nameTranslations": {
+        "zh-cn": "Ink渲染模糊",
+        "en": "Ink Render Blur"
+      },
+      "descriptionTranslations": {
+        "zh-cn": "模糊，兼容 02engine/turbowarp。",
+        "en": "Blur in 02engine/turbowarp."
+      }
     }
   ]
 }
