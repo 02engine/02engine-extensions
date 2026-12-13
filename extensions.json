@@ -952,6 +952,25 @@
       "version": "1.01"
     },
     {
+      "slug": "Hello-world-s-Internet",
+      "id": "Hello-world-s-Internet",
+      "name": "Hello-world的互联网",
+      "description": "This is an extension that can be used to determine the current network environment. It uses IP.SB for detection and is fast and efficient.",
+      "image": "Hello-world-s-Internet.png",
+      "by": [
+        {
+          "name": "Hello-world",
+          "link": "https://github.com/Lizi-word/Hello-world-s-Internet"
+        }
+      ],
+      "docs": false,
+      "samples": [
+        "Hello-world-s-Internet"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "descriptionTranslations": {
+        "en": "This is an extension that can be used to determine the current network environment. It uses IP.SB for detection and is fast and efficient."
       "slug": "ink-render-blur",
       "id": "inkRenderBlur",
       "name": "Ink Render Blur",
