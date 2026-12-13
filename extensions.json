@@ -971,6 +971,9 @@
       "license": "MIT",
       "descriptionTranslations": {
         "en": "This is an extension that can be used to determine the current network environment. It uses IP.SB for detection and is fast and efficient."
+      }
+    },
+    {
       "slug": "ink-render-blur",
       "id": "inkRenderBlur",
       "name": "Ink Render Blur",
