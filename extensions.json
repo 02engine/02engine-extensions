@@ -971,6 +971,30 @@
       "license": "MIT",
       "descriptionTranslations": {
         "en": "This is an extension that can be used to determine the current network environment. It uses IP.SB for detection and is fast and efficient."
+      "slug": "ink-render-blur",
+      "id": "inkRenderBlur",
+      "name": "Ink Render Blur",
+      "description": "Blur in 02engine/scratch/turbowarp",
+      "image": "ink-render-blur.png",
+      "by": [
+        {
+          "name": "Redred",
+          "link": "https://scratch.mit.edu/users/Redred-15/"
+        }
+      ],
+      "docs": true,
+      "samples": [
+        "ink-render-blur"
+      ],
+      "version": "1.00",
+      "license": "MIT",
+      "nameTranslations": {
+        "zh-cn": "Ink渲染模糊",
+        "en": "Ink Render Blur"
+      },
+      "descriptionTranslations": {
+        "zh-cn": "模糊，兼容 02engine/turbowarp。",
+        "en": "Blur in 02engine/turbowarp."
       }
     }
   ]
