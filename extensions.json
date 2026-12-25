@@ -22,7 +22,7 @@
       "slug": "babylon3d",
       "id": "babylon3d",
       "name": "Babylon3D",
-      "description": "Best scratch 3D engine.Based on babylonjs.",
+      "description": "Build 3D scenes, load models, and control lighting, animation and physics with Babylon.js blocks.",
       "image": "babylon3d.png",
       "by": [
         {
@@ -30,7 +30,14 @@
           "link": "https://github.com/DDguan2010"
         }
       ],
-      "docs": false
+      "docs": false,
+      "descriptionTranslations": {
+        "zh-cn": "用积木搭建 3D 场景，加载模型，控制灯光、动画和物理效果。基于 Babylon.js。",
+        "zh-tw": "用積木搭建 3D 場景，載入模型，控制燈光、動畫和物理效果。基於 Babylon.js。",
+        "en": "Build 3D scenes, load models, and control lighting, animation and physics with Babylon.js blocks."
+      },
+      "version": "1.1.0-dev.2",
+      "license": "MIT"
     },
     {
       "slug": "tensorflow",
