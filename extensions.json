@@ -1006,6 +1006,21 @@
         "zh-cn": "模糊，兼容 02engine/turbowarp。",
         "en": "Blur in 02engine/turbowarp."
       }
+    },
+    {
+      "slug": "YL_Easyshaderglv1_13305",
+      "id": "EasyShadergl",
+      "name": "Easyshadergl",
+      "description": "允许在你的作品上使用着色器，支持裁剪混合与画布效果扩展",
+      "image": "YL_Easyshaderglv1_13305.png",
+      "by": [
+        {
+          "name": "YL_YOLO",
+          "link": "https://space.bilibili.com/1444083784"
+        }
+      ],
+      "docs": false,
+      "version": "1.3305"
     }
   ]
 }
